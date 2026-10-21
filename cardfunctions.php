@@ -261,7 +261,7 @@ function getcard($cnd){
 	}
 
 	//List of sets to never return results from for regular deck spawning.
-	$bannedsets = "and isOnlineOnly is null and borderColor <> 'gold' and cards.setCode not in ('4BB', 'FBB', 'PHJ', 'PJJT', 'PMPS', 'PSAL', 'PMPS06', 'PMPS07', 'PMPS08', 'PMPS09', 'PMPS10', 'PMPS11', 'PRED', 'PS11', 'REN', 'RIN') ";
+	$bannedsets = "and isOnlineOnly is null and borderColor <> 'gold' and cards.setCode not in ('4BB', 'FBB', 'BCHR', 'PHJ', 'PJJT', 'PMPS', 'PSAL', 'PMPS06', 'PMPS07', 'PMPS08', 'PMPS09', 'PMPS10', 'PMPS11', 'PRED', 'PS11', 'REN', 'RIN') ";
 
 	//Name Searches
 	if(isset($cnd["name"])){
