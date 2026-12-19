@@ -511,6 +511,8 @@ function printJSON($cardlist, $aback = null, $aface = null, $apos = null, $arot 
 
 		$script = null;
 
+		$tags = null;
+
 		if(!array_key_exists("manaValue", $card)){
 			$card["manaValue"] = "0";
 		}
@@ -626,6 +628,20 @@ function printJSON($cardlist, $aback = null, $aface = null, $apos = null, $arot 
 
 		$gm = addslashes($gm);
 
+
+		//Tags are a comma separated list with double quotes around each list item, containing every type the card has and the card's mana value.
+
+		if(isset($card["type"])){
+			$types = explode(" ",$card["type"]);
+			foreach($types as $atype){
+				if($atype != "—"){
+					$tags = $tags.'"'.$atype.'", ';
+				}
+			}
+		}
+
+		$tags = $tags.'"MV'.$card['manaValue'].'"'; 
+
 		if($card["otherFaceIds"] != null and ($card["layout"] == "transform" or $card["layout"] == "modal_dfc" or $card["layout"] == "reversible_card" or $card["layout"] == "meld" or $card["layout"] == "double_faced_token" or $card["layout"] == "art_series")){
 
 			$othercard = getother($card["otherFaceIds"]);
@@ -690,6 +706,7 @@ function printJSON($cardlist, $aback = null, $aface = null, $apos = null, $arot 
 				"g": 0.713235259,
 				"b": 0.713235259
 		},
+			"Tags":[',$tags,'],
 			"Locked": false,
 			"Grid": true,
 			"Snap": true,
@@ -741,6 +758,7 @@ function printJSON($cardlist, $aback = null, $aface = null, $apos = null, $arot 
 				"g": 0.713235259,
 				"b": 0.713235259
 		},
+			"Tags":[',$tags,'],
 			"Locked": false,
 			"Grid": true,
 			"Snap": true,
@@ -801,6 +819,7 @@ function printJSON($cardlist, $aback = null, $aface = null, $apos = null, $arot 
 				"g": 0.713235259,
 				"b": 0.713235259
 		},
+			"Tags":[',$tags,'],
 			"Locked": false,
 			"Grid": true,
 			"Snap": true,
